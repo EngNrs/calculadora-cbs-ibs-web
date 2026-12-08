@@ -1,0 +1,15 @@
+{
+  "name": "calculadora-cbs-ibs-web",
+  "version": "1.0.0",
+  "description": "Interface web para a Calculadora de Tributos (CBS/IBS) de código aberto da Receita Federal",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo",
+    "piloto": "node server.js --piloto",
+    "test": "node --test"
+  }
+}

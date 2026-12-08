@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora CBS/IBS · Reforma Tributária</title>
+  <meta name="description" content="Interface web para a Calculadora de Tributos de código aberto da Reforma Tributária do Consumo (CBS e IBS).">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div class="marca">
+        <span class="marca-icone" aria-hidden="true">%</span>
+        <div>
+          <h1>Calculadora CBS/IBS</h1>
+          <p class="subtitulo">Reforma Tributária do Consumo · LC 214/2025</p>
+        </div>
+      </div>
+      <span id="fonte-api" class="selo" title="De onde vêm os cálculos">conectando…</span>
+    </div>
+  </header>
+
+  <div id="aviso-demo" class="faixa-demo" hidden>
+    <strong>Modo demonstração.</strong> Os valores são fictícios, feitos por um simulador local.
+    Para o cálculo oficial, rode a API da Receita e inicie com <code>API_URL</code> apontando para ela.
+  </div>
+
+  <main class="layout">
+    <form id="form" class="cartao" novalidate>
+      <h2>Operação</h2>
+
+      <div class="linha">
+        <label class="campo">
+          <span>Data do fato gerador</span>
+          <input type="date" id="data" required min="2026-01-01">
+        </label>
+        <label class="campo">
+          <span>Valor da operação (R$)</span>
+          <input type="text" id="valor" inputmode="decimal" placeholder="0,00" required autocomplete="off">
+        </label>
+      </div>
+
+      <div class="linha">
+        <label class="campo campo-uf">
+          <span>UF</span>
+          <select id="uf" required><option value="">…</option></select>
+        </label>
+        <label class="campo">
+          <span>Município</span>
+          <input type="text" id="municipio" list="lista-municipios" placeholder="Digite para buscar" required autocomplete="off" disabled>
+          <datalist id="lista-municipios"></datalist>
+        </label>
+      </div>
+
+      <label class="campo">
+        <span>NCM do produto</span>
+        <input type="text" id="ncm" inputmode="numeric" placeholder="0000.00.00" maxlength="10" required autocomplete="off">
+        <small id="ncm-info" class="dica">8 dígitos. Ex.: 1006.30.21 (arroz), 2203.00.00 (cerveja), 8517.13.00 (celular)</small>
+      </label>
+
+      <label class="campo">
+        <span>Classificação tributária (CST / cClassTrib)</span>
+        <input type="text" id="classificacao" list="lista-classificacoes" placeholder="Digite o código ou parte da descrição" required autocomplete="off">
+        <datalist id="lista-classificacoes"></datalist>
+        <small id="class-info" class="dica">Na dúvida, use 000001 (tributação integral).</small>
+      </label>
+
+      <fieldset id="bloco-aliquotas" class="aliquotas" hidden>
+        <legend>Alíquotas nominais (%)</legend>
+        <p class="dica">A partir de 2027 a API exige que você informe as alíquotas, e o resultado vem marcado como simulação.</p>
+        <div class="linha linha-3">
+          <label class="campo"><span>CBS</span><input type="text" id="aliq-cbs" inputmode="decimal" value="8,8"></label>
+          <label class="campo"><span>IBS estadual</span><input type="text" id="aliq-ibs-uf" inputmode="decimal" value="0,05"></label>
+          <label class="campo"><span>IBS municipal</span><input type="text" id="aliq-ibs-mun" inputmode="decimal" value="0,05"></label>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="btn-calcular" class="botao">Calcular CBS e IBS</button>
+      <p id="erro-form" class="erro" role="alert" hidden></p>
+    </form>
+
+    <section id="resultado" class="cartao resultado" aria-live="polite">
+      <div class="vazio">
+        <p>Preencha a operação e clique em <strong>Calcular</strong>.</p>
+        <p class="dica">O cálculo é feito pela Calculadora de Tributos de código aberto da Receita Federal; esta tela só monta o pedido e mostra a resposta.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    Projeto pessoal e <strong>não oficial</strong>. Usa a
+    <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">Calculadora de Tributos</a>
+    (licença MIT). Não é orientação fiscal.
+  </footer>
+
+  <template id="tpl-resultado">
+    <div class="res-topo">
+      <div>
+        <p class="rotulo">Total de CBS + IBS</p>
+        <p class="destaque" data-campo="totalTributos"></p>
+      </div>
+      <span class="estado" data-campo="estado"></span>
+    </div>
+    <dl class="resumo">
+      <div><dt>Base de cálculo</dt><dd data-campo="base"></dd></div>
+      <div><dt>Valor + tributos</dt><dd data-campo="valorComTributos"></dd></div>
+      <div><dt>Carga efetiva</dt><dd data-campo="carga"></dd></div>
+    </dl>
+    <p class="aviso" data-campo="aviso" hidden></p>
+    <table class="tabela">
+      <thead>
+        <tr><th>Tributo</th><th>Alíquota</th><th>Redução</th><th>Alíq. efetiva</th><th>Valor</th></tr>
+      </thead>
+      <tbody data-campo="linhas"></tbody>
+    </table>
+    <details class="detalhe">
+      <summary>Memória de cálculo</summary>
+      <ul class="memoria" data-campo="memoria"></ul>
+    </details>
+    <details class="detalhe">
+      <summary>JSON enviado e recebido</summary>
+      <p class="rotulo">Requisição <code>POST /calculadora/observabilidade/regime-geral</code></p>
+      <pre data-campo="req"></pre>
+      <p class="rotulo">Resposta</p>
+      <pre data-campo="resp"></pre>
+    </details>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
