@@ -42,7 +42,7 @@ Abra http://localhost:3000. Os cálculos vêm do ambiente piloto público da Rec
 
 ### Opção 2: API oficial rodando no seu computador
 
-1. Siga o README do repositório oficial [`ReceitaFederal/calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular). Você vai precisar do Java 25: gere o banco com Flyway e rode com o perfil `offline`. A API sobe em `http://localhost:8080/api`.
+1. Clone o [meu fork](https://github.com/EngNrs/calculadora-rtc-regime-regular) da API oficial ([`ReceitaFederal/calculadora-rtc-regime-regular`](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular)) e siga o README dele. Você vai precisar do Java 25: gere o banco com Flyway e rode com o perfil `offline`. A API sobe em `http://localhost:8080/api`.
 2. Em outro terminal, neste projeto:
 
 ```bash
@@ -98,5 +98,5 @@ test/          testes com node:test
 
 ## Créditos e licença
 
-- Motor de cálculo: [Calculadora de Tributos](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular), da Receita Federal e do Serpro (licença MIT). As tabelas em `mock/fixtures.json` foram extraídas da base de dados desse repositório.
+- Motor de cálculo: [Calculadora de Tributos](https://github.com/ReceitaFederal/calculadora-rtc-regime-regular), da Receita Federal e do Serpro (licença MIT), também disponível no [meu fork](https://github.com/EngNrs/calculadora-rtc-regime-regular). As tabelas em `mock/fixtures.json` foram extraídas da base de dados desse repositório.
 - Esta interface: licença MIT, veja [LICENSE](LICENSE).
