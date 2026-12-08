@@ -66,7 +66,7 @@ Usa um simulador local (`mock/`) com as tabelas reais do repositório oficial (U
 
 ### Publicar no Netlify
 
-O projeto já vem com `netlify.toml`. No Netlify, escolha **Add new site → Import an existing project**, selecione este repositório e confirme sem mudar nada (a pasta publicada é `public` e não há comando de build). O próprio Netlify repassa `/api/*` para a API piloto da Receita, então o `server.js` não é usado lá.
+O projeto já vem com `netlify.toml`. No Netlify, escolha **Add new site → Import an existing project**, selecione este repositório e confirme sem mudar nada (a pasta publicada é `public` e não há comando de build). Lá, quem repassa `/api/*` para a API piloto da Receita é a função `netlify/functions/api.mjs`, e o `server.js` não é usado.
 
 ## Regras que a tela respeita
 
