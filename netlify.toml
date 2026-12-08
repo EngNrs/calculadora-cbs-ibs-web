@@ -1,0 +1,19 @@
+# Deploy no Netlify: site estático (public/) + proxy para a API piloto da Receita.
+# O proxy do Netlify faz o papel do server.js: o navegador chama /api/* no
+# mesmo domínio do site, e o Netlify repassa para a API (sem problema de CORS).
+
+[build]
+  publish = "public"
+  command = ""
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://piloto-cbs.tributos.gov.br/servico/calculadora-consumo/api/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -64,6 +64,10 @@ npm run demo
 
 Usa um simulador local (`mock/`) com as tabelas reais do repositório oficial (UFs, municípios, NCM, CST, cClassTrib e percentuais de redução), mas com uma **conta simplificada**. Os valores são fictícios, e a tela avisa isso com uma faixa amarela.
 
+### Publicar no Netlify
+
+O projeto já vem com `netlify.toml`. No Netlify, escolha **Add new site → Import an existing project**, selecione este repositório e confirme sem mudar nada (a pasta publicada é `public` e não há comando de build). O próprio Netlify repassa `/api/*` para a API piloto da Receita, então o `server.js` não é usado lá.
+
 ## Regras que a tela respeita
 
 - **2026:** a API usa as alíquotas de referência do ano de teste. A tela **não** envia alíquotas.
